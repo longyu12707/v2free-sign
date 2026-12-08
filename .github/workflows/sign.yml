@@ -1,0 +1,26 @@
+name: v2free-checkin
+
+on:
+  schedule:
+    # UTC 01:17 = 北京时间 09:17，每天早上签到
+    - cron: '17 1 * * *'
+  workflow_dispatch: {}   # 允许手动点按钮测试
+
+jobs:
+  checkin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装依赖
+        run: pip install requests
+
+      - name: 运行签到
+        env:
+          V2_EMAIL: ${{ secrets.V2_EMAIL }}
+          V2_PASSWD: ${{ secrets.V2_PASSWD }}
+        run: python checkin.py
