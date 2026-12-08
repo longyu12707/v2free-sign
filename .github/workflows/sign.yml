@@ -3,7 +3,7 @@ name: v2free-checkin
 on:
   schedule:
     # UTC 01:17 = 北京时间 09:17，每天早上签到
-    - cron: '17 1 * * *'
+    - cron: '25 1 * * *'
   workflow_dispatch: {}   # 允许手动点按钮测试
 
 jobs:
@@ -23,4 +23,5 @@ jobs:
         env:
           V2_EMAIL: ${{ secrets.V2_EMAIL }}
           V2_PASSWD: ${{ secrets.V2_PASSWD }}
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
         run: python checkin.py
