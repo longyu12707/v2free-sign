@@ -3,8 +3,8 @@ name: v2free-checkin
 on:
   schedule:
     # UTC 01:25 = 北京时间 09:25，每天早上签到
-    - cron: '27 14 * * *'
-    timezone: 'Asia/Shanghai'
+    - cron: '27 9 * * *'
+      timezone: 'Asia/Shanghai'
     # - cron: '*/5 * * * *'
   workflow_dispatch: {}   # 允许手动点按钮测试
 
